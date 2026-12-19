@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>週間天気</title>
+<meta name="theme-color" content="#2f7dd1">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar">
+  <div class="place">
+    <div id="placeSub" class="place-sub"></div>
+    <h1 id="placeName">週間天気</h1>
+  </div>
+  <button id="changeBtn" class="bar-btn" type="button">地域を変更</button>
+</header>
+
+<main>
+  <!-- 地域選択 -->
+  <section id="picker" class="card" hidden>
+    <h2>地域を選んでください</h2>
+    <label>地方
+      <select id="selRegion"></select>
+    </label>
+    <label>都道府県
+      <select id="selPref" disabled></select>
+    </label>
+    <label>市区町村
+      <select id="selCity" disabled></select>
+    </label>
+    <div class="picker-actions">
+      <button id="cancelBtn" class="btn-sub" type="button">キャンセル</button>
+      <button id="okBtn" class="btn-main" type="button" disabled>この地域の天気を見る</button>
+    </div>
+  </section>
+
+  <!-- 週間予報 -->
+  <section id="forecast" hidden>
+    <ul id="days" class="days"></ul>
+    <p id="status" class="status"></p>
+    <button id="reloadBtn" class="btn-sub wide" type="button">最新の予報に更新</button>
+  </section>
+</main>
+
+<footer class="foot">
+  天気データ：<a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
